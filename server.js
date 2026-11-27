@@ -11,6 +11,7 @@ import { socketAuthMiddleware } from './utils/auth.js';
 import { connectDB } from './utils/database.js';
 import adminRoutes from './routes/admin.js';
 import reportRoutes from './routes/report.js';
+import gdprRoutes from './routes/gdpr.js';
 
 dotenv.config();
 
@@ -124,6 +125,9 @@ app.use('/api/admin', adminRoutes);
 
 // Report routes (public)
 app.use('/api/reports', reportRoutes);
+
+// GDPR/KVKK routes (public)
+app.use('/api/gdpr', gdprRoutes);
 
 const server = http.createServer(app);
 const io = new Server(server, {
